@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastNotes — Мои заметки</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Блок авторизации (показывается, если не вошел) -->
+        <div id="auth-section" class="card">
+            <h1>🚀 FastNotes</h1>
+            <p class="subtitle">Ваш личный менеджер заметок</p>
+            
+            <div class="tabs">
+                <button id="tab-login" class="tab active" onclick="switchTab('login')">Вход</button>
+                <button id="tab-register" class="tab" onclick="switchTab('register')">Регистрация</button>
+            </div>
+
+            <form id="auth-form" onsubmit="handleAuth(event)">
+                <input type="email" id="email" placeholder="Email" required>
+                <input type="password" id="password" placeholder="Пароль" required>
+                <button type="submit" id="auth-btn">Войти</button>
+            </form>
+            <p id="auth-error" class="error"></p>
+        </div>
+
+        <!-- Блок заметок (показывается, если вошел) -->
+        <div id="notes-section" class="card hidden">
+            <div class="header">
+                <h1>📝 Мои заметки</h1>
+                <button onclick="logout()" class="logout-btn">Выйти</button>
+            </div>
+            
+            <form id="note-form" onsubmit="createNote(event)">
+                <input type="text" id="note-title" placeholder="Заголовок" required>
+                <textarea id="note-content" placeholder="Текст заметки..." required></textarea>
+                <button type="submit">Создать заметку</button>
+            </form>
+
+            <div id="notes-list"></div>
+        </div>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
